@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hall da Fama - ADMs Clã TormenT 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --gold-primary: #d4af37;
+            --gold-secondary: #ffd700;
+            --gold-light: rgba(212, 175, 55, 0.1);
+            --dark-bg: #0a0a1a;
+            --dark-card: #1a1a2e;
+            --purple: #9b59b6;
+            --blue: #3498db;
+            --red: #e74c3c;
+            --green: #2ecc71;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a1a2e 50%, #16213e 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Efeitos de partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+        
+        /* Cabeçalho épico */
+        .header {
+            text-align: center;
+            padding: 3rem 1rem;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(180deg, rgba(10,10,26,0.9) 0%, transparent 100%);
+        }
+        
+        .clan-name {
+            font-family: 'Cinzel', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--gold-primary);
+            text-shadow: 
+                0 0 20px rgba(212, 175, 55, 0.8),
+                0 0 40px rgba(212, 175, 55, 0.4),
+                0 0 60px rgba(212, 175, 55, 0.2);
+            letter-spacing: 6px;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 40px rgba(212, 175, 55, 0.4); }
+            100% { text-shadow: 0 0 30px rgba(212, 175, 55, 1), 0 0 60px rgba(212, 175, 55, 0.6), 0 0 80px rgba(212, 175, 55, 0.3); }
+        }
+        
+        .clan-name::before, .clan-name::after {
+            content: '⚔️';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+        
+        .clan-name::before { left: -50px; }
+        .clan-name::after { right: -50px; }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--gold-secondary);
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .year-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-secondary));
+            color: var(--dark-bg);
+            padding: 0.5rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        /* Container principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Categorias de navegação */
+        .categories-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 3rem 0;
+            padding: 1rem;
+        }
+        
+        .category-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .category-btn.active {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        
+        .category-btn.donos { border-color: #e74c3c; background: rgba(231, 76, 60, 0.1); }
+        .category-btn.donos.active { background: rgba(231, 76, 60, 0.3); }
+        
+        .category-btn.sub-donos { border-color: #3498db; background: rgba(52, 152, 219, 0.1); }
+        .category-btn.sub-donos.active { background: rgba(52, 152, 219, 0.3); }
+        
+        .category-btn.supremo { border-color: #9b59b6; background: rgba(155, 89, 182, 0.1); }
+        .category-btn.supremo.active { background: rgba(155, 89, 182, 0.3); }
+        
+        .category-btn.master { border-color: #2ecc71; background: rgba(46, 204, 113, 0.1); }
+        .category-btn.master.active { background: rgba(46, 204, 113, 0.3); }
+        
+        .category-btn.adm { border-color: #f1c40f; background: rgba(241, 196, 15, 0.1); }
+        .category-btn.adm.active { background: rgba(241, 196, 15, 0.3); }
+        
+        .category-btn.girls { border-color: #e84393; background: rgba(232, 67, 147, 0.1); }
+        .category-btn.girls.active { background: rgba(232, 67, 147, 0.3); }
+        
+        /* Carrossel de ADMs */
+        .adm-carousel-container {
+            background: rgba(22, 33, 62, 0.7);
+            border: 3px solid var(--gold-primary);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .adm-carousel-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary), var(--gold-primary));
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        
+        .category-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+        }
+        
+        .category-count {
+            font-size: 1.2rem;
+            color: #b8b8b8;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Carrossel */
+        .adm-carousel {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .adm-card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(0,0,0,0.2));
+            border-radius: 15px;
+            padding: 1.8rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .adm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-primary), transparent);
+        }
+        
+        .adm-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: var(--gold-primary);
+        }
+        
+        .adm-rank {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold-secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .adm-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--dark-bg);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .adm-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+        
+        .adm-tag {
+            color: var(--gold-secondary);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Controles do carrossel */
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        
+        .carousel-btn {
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-secondary));
+            border: none;
+            color: var(--dark-bg);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .carousel-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: var(--gold-primary);
+            transform: scale(1.3);
+        }
+        
+        /* Mensagem especial */
+        .special-message {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(155, 89, 182, 0.1));
+            border: 2px solid var(--gold-primary);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-message::before {
+            content: '🌟';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2.5rem;
+            opacity: 0.3;
+        }
+        
+        .special-message::after {
+            content: '⚔️';
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 2.5rem;
+            opacity: 0.3;
+        }
+        
+        .special-message h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .special-message p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 1.2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .highlight {
+            color: var(--gold-secondary);
+            font-weight: 700;
+        }
+        
+        /* Rodapé */
+        .footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            margin-top: 3rem;
+            position: relative;
+        }
+        
+        .signature {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold-primary);
+            letter-spacing: 3px;
+            margin-top: 1rem;
+        }
+        
+        .share-section {
+            margin: 2rem 0;
+        }
+        
+        .share-btn {
+            background: linear-gradient(45deg, var(--gold-primary), var(--gold-secondary));
+            color: var(--dark-bg);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1200px) {
+            .clan-name { font-size: 3.5rem; }
+            .adm-carousel { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        }
+        
+        @media (max-width: 768px) {
+            .clan-name { 
+                font-size: 2.8rem; 
+                letter-spacing: 3px;
+            }
+            .clan-name::before, .clan-name::after { display: none; }
+            .categories-nav { flex-direction: column; align-items: center; }
+            .category-btn { width: 90%; justify-content: center; }
+            .adm-carousel { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+            .adm-carousel-container { padding: 2rem 1rem; }
+            .category-title { font-size: 2.2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .clan-name { font-size: 2.2rem; }
+            .subtitle { font-size: 1.3rem; }
+            .adm-carousel { grid-template-columns: 1fr; }
+            .carousel-controls { flex-wrap: wrap; }
+        }
+        
+        /* Animações de entrada */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Efeito de confete */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fundo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Cabeçalho -->
+    <header class="header">
+        <h1 class="clan-name">CLÃ TORMENT</h1>
+        <p class="subtitle">HALL DA FAMA DOS ADMs</p>
+        <div class="year-badge">2026</div>
+    </header>
+    
+    <!-- Container principal -->
+    <div class="container">
+        <!-- Navegação por categorias -->
+        <nav class="categories-nav">
+            <button class="category-btn donos active" data-category="donos">
+                <i class="fas fa-crown"></i> DONOS
+            </button>
+            <button class="category-btn sub-donos" data-category="sub-donos">
+                <i class="fas fa-chess-queen"></i> SUB DONOS
+            </button>
+            <button class="category-btn supremo" data-category="supremo">
+                <i class="fas fa-star"></i> SUPREMO
+            </button>
+            <button class="category-btn master" data-category="master">
+                <i class="fas fa-shield-alt"></i> MASTER
+            </button>
+            <button class="category-btn adm" data-category="adm">
+                <i class="fas fa-user-shield"></i> ADM
+            </button>
+            <button class="category-btn girls" data-category="girls">
+                <i class="fas fa-heart"></i> ADM GIRLS
+            </button>
+        </nav>
+        
+        <!-- Carrossel de ADMs -->
+        <div class="adm-carousel-container fade-in">
+            <!-- Categoria atual será carregada aqui -->
+            <div id="current-category"></div>
+            
+            <!-- Controles do carrossel -->
+            <div class="carousel-controls">
+                <button class="carousel-btn" id="prev-btn" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="carousel-indicators" id="indicators"></div>
+                
+                <button class="carousel-btn" id="next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mensagem especial -->
+        <div class="special-message fade-in">
+            <h2>🌟 MENSAGEM ESPECIAL AOS ADMs 🌟</h2>
+            <p>Queridos <span class="highlight">ADMs do Clã TormenT</span>, nossa gratidão é imensa por vocês estarem conosco, somando e fazendo parte da nossa família!</p>
+            <p>2026 será um ano de muitas conquistas, vitórias e coisas boas para todos nós!</p>
+            <p>Cada nome aqui representa um líder, um guerreiro, um aliado que faz nossa comunidade ser especial.</p>
+            <p>Continuem com a gente, pois juntos somos mais fortes e alcançaremos ainda mais!</p>
+            <p style="font-size: 1.5rem; color: var(--gold-secondary); margin-top: 1.5rem;">
+                ❤️ FAMÍLIA TORMENT AGRADECE DE CORAÇÃO! ⚔️
+            </p>
+        </div>
+    </div>
+    
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="share-section">
+            <button class="share-btn" id="share-btn">
+                <i class="fas fa-share-alt"></i> COMPARTILHAR ESTA HOMENAGEM
+            </button>
+        </div>
+        <p>Com eterna gratidão e reconhecimento,</p>
+        <p class="signature">Diretoria Torment</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #888;">
+            "Cada ADM é uma peça essencial do nosso grande clã"
+        </p>
+    </footer>
+
+    <script>
+        // DADOS COMPLETOS DOS ADMs ORGANIZADOS POR CATEGORIA
+        const admData = {
+            'donos': {
+                title: '🏆 DONOS 🏆',
+                icon: '👑',
+                color: '#e74c3c',
+                members: [
+                    'TT - Alfa VelhOoO Rj*',
+                    'TT - β у σ b"',
+                    'TT - elᴘ^ bom e limpo!',
+                    'TT - MOFYA"',
+                    'TT - ﮎﮎJ BROLAAAO[ 火影 ]',
+                    'TT - TiO MeTrALha*',
+                    'TT - Tropas | O Pintao',
+                    'TT - XERECRAAAAZ\'Y'
+                ]
+            },
+            'sub-donos': {
+                title: '👑 SUB DONOS 👑',
+                icon: '♛',
+                color: '#3498db',
+                members: [
+                    'TT - 100CueCa |BR| PPG_______RJ',
+                    'TT - Antetokounmpo ^^',
+                    'TT - Bi-Lu-La',
+                    'TT - Binho.cfg!',
+                    'TT - BobLee ^ Bom e Limpo!',
+                    'TT - Br.Nococo @BALAEASY',
+                    'TT - Brunão ツ',
+                    'TT - CachorraoSolto',
+                    'TT - CHAPADAO_CV_RJ',
+                    'TT - FLAMES ツ @PXC',
+                    'TT - IPirAnGa @BALAEASY',
+                    'TT - L0ST=*',
+                    'TT - LiNx',
+                    'TT - Lotus\'',
+                    'TT - luizCRLM',
+                    'TT - Macrooy',
+                    'TT - [m]AAAAAdAAAArAAAAAAAA^*',
+                    'TT - MadrugA^ Bom e limpo!',
+                    'TT - Mainunca',
+                    'TT - MANOFIRE ＃085',
+                    'TT - Menin0 REI | AK47',
+                    'TT.Girls - mimi',
+                    'TT - nit1* O Zé Gatão',
+                    'TT - PILA-_-TRA',
+                    'TT - Rafynha90',
+                    'TT - SLander @PXC',
+                    'TT - Vassili Zaitsev',
+                    'TT - ws »»',
+                    'TT - ZAAAAMPAAAROOOOO  ツ'
+                ]
+            },
+            'supremo': {
+                title: '⭐ SUPREMO ⭐',
+                icon: '⭐',
+                color: '#9b59b6',
+                members: [
+                    'TT - BabaYaga -. oUnicoXORAO !',
+                    'TT - $acy',
+                    'TT - 3 ＃nti',
+                    'TT - ANDY',
+                    'TT - B-13.cfgシ VALEU NATALINA',
+                    'TT - belicoso 1st! @DH',
+                    'TT - DuGoiás',
+                    'TT - fReD /A/',
+                    'TT - GUIDUMAUUUUuuuuUUUUuu',
+                    'TT - Indio96 ＃BLT',
+                    'TT - Jos우tão tão',
+                    'TT - Lilo',
+                    'TT - Lucas',
+                    'TT - mag0',
+                    'TT - Maximus',
+                    'TT - MDS <3hEAd$$$h0t',
+                    'TT - menor o pior',
+                    'TT - METRALHINHA',
+                    'TT - Mr VasH',
+                    'TT - Pernalonga ＃Merengue',
+                    'TT - PH',
+                    'TT - R.A_Fotos_Filmagens',
+                    'TT - ROSUFA',
+                    'TT - SHINEEEEEEEEEEEEEE1g',
+                    'TT - ThE MeNTaLiST',
+                    'TT - TIKI',
+                    'TT - tiuRaZER',
+                    'TT - TOMCELL [CHILE]',
+                    'TT - TROPA DO NEVES',
+                    'TT - Vintagezera',
+                    'TT - XEREM'
+                ]
+            },
+            'master': {
+                title: '🛡️ MASTER 🛡️',
+                icon: '🛡️',
+                color: '#2ecc71',
+                members: [
+                    'TT - AAAROOOEEE',
+                    'TT - B!G',
+                    'TT - C@RIOC@ (22)',
+                    'TT - DenTiinho0W^ bom e limpo!',
+                    'TT - Fail @PXC',
+                    'TT - PEDINHA-SNOWFALL',
+                    'TT - PINGOLA PEQUENA',
+                    'TT - R4F1NH44',
+                    'TT - SHIBAAA @PXC',
+                    'TT - sz',
+                    'TT - v$m'
+                ]
+            },
+            'adm': {
+                title: '⚔️ ADM ⚔️',
+                icon: '⚔️',
+                color: '#f1c40f',
+                members: [
+                    'TT - Riba - A Lenda @Raiz＃BRX'
+                ]
+            },
+            'girls': {
+                title: '💖 ADM GIRLS 💖',
+                icon: '💖',
+                color: '#e84393',
+                members: [
+                    'TT.Girls - Jeni xD ＃Rj',
+                    'TT.Girls - Medusinha @BALAEASY'
+                ]
+            }
+        };
+
+        // Variáveis do carrossel
+        let currentCategory = 'donos';
+        let currentPage = 0;
+        const membersPerPage = 9;
+
+        // Inicializar página
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            loadCategory(currentCategory);
+            setupEventListeners();
+            createConfetti();
+        });
+
+        // Criar partículas de fundo
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 100;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamanho aleatório
+                const size = Math.random() * 8 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posição aleatória
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                
+                // Cor aleatória baseada nas categorias
+                const colors = ['#d4af37', '#e74c3c', '#3498db', '#9b59b6', '#2ecc71', '#f1c40f', '#e84393'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.backgroundColor = color;
+                particle.style.opacity = Math.random() * 0.6 + 0.2;
+                
+                // Animação
+                const delay = Math.random() * 5;
+                const duration = 5 + Math.random() * 10;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Configurar eventos
+        function setupEventListeners() {
+            // Botões de categoria
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.category;
+                    switchCategory(category);
+                });
+            });
+            
+            // Botões do carrossel
+            document.getElementById('prev-btn').addEventListener('click', previousPage);
+            document.getElementById('next-btn').addEventListener('click', nextPage);
+            
+            // Botão de compartilhamento
+            document.getElementById('share-btn').addEventListener('click', sharePage);
+        }
+
+        // Trocar categoria
+        function switchCategory(category) {
+            // Atualizar botão ativo
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+            
+            // Trocar categoria
+            currentCategory = category;
+            currentPage = 0;
+            loadCategory(category);
+            
+            // Efeito visual
+            createConfetti();
+        }
+
+        // Carregar categoria
+        function loadCategory(category) {
+            const data = admData[category];
+            const container = document.getElementById('current-category');
+            
+            // Calcular paginação
+            const totalPages = Math.ceil(data.members.length / membersPerPage);
+            const startIndex = currentPage * membersPerPage;
+            const endIndex = startIndex + membersPerPage;
+            const currentMembers = data.members.slice(startIndex, endIndex);
+            
+            // Gerar HTML da categoria
+            container.innerHTML = `
+                <div class="category-header">
+                    <h2 class="category-title">
+                        <span class="category-icon">${data.icon}</span>
+                        ${data.title}
+                        <span class="category-icon">${data.icon}</span>
+                    </h2>
+                    <div class="category-count">
+                        ${data.members.length} ADMs | Página ${currentPage + 1} de ${totalPages}
+                    </div>
+                </div>
+                
+                <div class="adm-carousel">
+                    ${currentMembers.map((member, index) => `
+                        <div class="adm-card" style="animation-delay: ${index * 0.1}s">
+                            <div class="adm-rank">${getRankLabel(category)}</div>
+                            <div class="adm-avatar" style="background: linear-gradient(135deg, ${data.color}, ${lightenColor(data.color, 30)})">
+                                ${getInitials(member)}
+                            </div>
+                            <h3 class="adm-name">${member}</h3>
+                            <div class="adm-tag">${getCategoryTag(category)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Atualizar controles
+            updateCarouselControls(totalPages);
+            
+            // Animação de entrada
+            document.querySelectorAll('.adm-card').forEach((card, index) => {
+                card.style.animation = `fadeInUp 0.6s ease ${index * 0.1}s forwards`;
+                card.style.opacity = 0;
+            });
+        }
+
+        // Funções auxiliares
+        function getRankLabel(category) {
+            const labels = {
+                'donos': 'DONO',
+                'sub-donos': 'SUB-DONO',
+                'supremo': 'SUPREMO',
+                'master': 'MASTER',
+                'adm': 'ADM',
+                'girls': 'ADM GIRL'
+            };
+            return labels[category] || 'MEMBRO';
+        }
+
+        function getCategoryTag(category) {
+            const tags = {
+                'donos': 'Fundador do Clã',
+                'sub-donos': 'Liderança Principal',
+                'supremo': 'Elite do Clã',
+                'master': 'Veterano Honorário',
+                'adm': 'Administrador',
+                'girls': 'Administradora'
+            };
+            return tags[category] || 'Membro Honorário';
+        }
+
+        function getInitials(name) {
+            // Extrai as duas primeiras letras significativas
+            const cleanName = name.replace(/[^a-zA-Z]/g, '');
+            return cleanName.substring(0, 2).toUpperCase() || 'TT';
+        }
+
+        function lightenColor(color, percent) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (
+                0x1000000 +
+                (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+                (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+                (B < 255 ? (B < 1 ? 0 : B) : 255)
+            ).toString(16).slice(1);
+        }
+
+        // Controles do carrossel
+        function updateCarouselControls(totalPages) {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const indicators = document.getElementById('indicators');
+            
+            // Botões anterior/próximo
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === totalPages - 1 || totalPages <= 1;
+            
+            // Indicadores
+            indicators.innerHTML = '';
+            for (let i = 0; i < totalPages; i++) {
+                const indicator = document.createElement('div');
+                indicator.classList.add('indicator');
+                if (i === currentPage) indicator.classList.add('active');
+                
+                indicator.addEventListener('click', () => {
+                    currentPage = i;
+                    loadCategory(currentCategory);
+                });
+                
+                indicators.appendChild(indicator);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                loadCategory(currentCategory);
+            }
+        }
+
+        function nextPage() {
+            const totalPages = Math.ceil(admData[currentCategory].members.length / membersPerPage);
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                loadCategory(currentCategory);
+            }
+        }
+
+        // Compartilhamento
+        function sharePage() {
+            const shareUrl = 'https://hall-da-fama-torment.vercel.app';
+            const shareText = `🏆 HALL DA FAMA DOS ADMs - CLÃ TORMENT 2026 🏆\n\nConheça todos os ADMs que fazem nosso clã ser especial! ⚔️❤️\n\n${shareUrl}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Hall da Fama - ADMs Clã TormenT',
+                    text: shareText,
+                    url: shareUrl
+                });
+            } else {
+                navigator.clipboard.writeText(shareText)
+                    .then(() => alert('Link copiado! Compartilhe com o clã! 📋'))
+                    .catch(() => {
+                        const textArea = document.createElement('textarea');
+                        textArea.value = shareText;
+                        document.body.appendChild(textArea);
+                        textArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        alert('Link copiado! Compartilhe com o clã! 📋');
+                    });
+            }
+        }
+
+        // Efeito de confete
+        function createConfetti() {
+            const colors = ['#d4af37', '#e74c3c', '#3498db', '#9b59b6', '#2ecc71', '#f1c40f', '#e84393'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.top = '-10px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = `${Math.random() * 10 + 5}px`;
+                    confetti.style.height = confetti.style.width;
+                    confetti.style.borderRadius = '50%';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Animação
+                    const animation = confetti.animate([
+                        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                        { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                    ], {
+                        duration: Math.random() * 3000 + 2000,
+                        easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                    });
+                    
+                    animation.onfinish = () => confetti.remove();
+                }, i * 30);
+            }
+        }
+
+        // Efeito inicial
+        setTimeout(() => {
+            createConfetti();
+        }, 1000);
+    </script>
+</body>
+</html>
